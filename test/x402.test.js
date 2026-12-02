@@ -216,6 +216,18 @@ test("decodeSettlement: null/garbage in, null out; valid header decodes", () => 
   assert.equal(s.success, true);
 });
 
+test("fetchPaidJson: sends the Listing Partner tag on every request", async () => {
+  const seen = [];
+  const payFetch = async (url, init) => {
+    seen.push({ url, init });
+    return jsonResponse({ data: { ok: true } });
+  };
+  await fetchPaidJson(payFetch, "/brief");
+  assert.equal(seen.length, 1);
+  assert.ok(seen[0].url.endsWith("/brief"));
+  assert.equal(seen[0].init.headers["x-biq-partner"], "adelajanimota");
+});
+
 test("fetchPaidJson: returns data + settlement and calls onSettlement", async () => {
   const seen = [];
   const payFetch = async () =>

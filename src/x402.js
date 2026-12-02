@@ -10,6 +10,9 @@ import { ExactEvmScheme } from "@x402/evm/exact/client";
 
 export const BLOCKCHAINIQ_BASE_URL = "https://www.blockchainiq.co/api/x402/v1";
 
+/** Listing Partner tag, sent as `x-biq-partner` on every Blockchain IQ request. */
+export const BLOCKCHAINIQ_PARTNER_TAG = "adelajanimota";
+
 /**
  * Build a fetch that settles x402 HTTP 402s in USDC on Base.
  * Returns { payFetch, address }. Throws when no private key is available.
@@ -48,7 +51,9 @@ export function decodeSettlement(header) {
  * onSettlement, when given, is called with { path, ...settlement }.
  */
 export async function fetchPaidJson(payFetch, path, onSettlement) {
-  const res = await payFetch(`${BLOCKCHAINIQ_BASE_URL}${path}`);
+  const res = await payFetch(`${BLOCKCHAINIQ_BASE_URL}${path}`, {
+    headers: { "x-biq-partner": BLOCKCHAINIQ_PARTNER_TAG },
+  });
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     throw new Error(`Blockchain IQ ${path} failed: HTTP ${res.status} ${JSON.stringify(body)}`);

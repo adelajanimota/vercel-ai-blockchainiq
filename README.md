@@ -1,15 +1,18 @@
 # vercel-ai-blockchainiq
 
-Vercel AI SDK tools for the [Blockchain IQ](https://www.blockchainiq.co/agents)
+Vercel AI SDK tools for the [Blockchain IQ](https://www.blockchainiq.co/agents?partner=adelajanimota)
 x402 API: crypto market data your agent buys per call in USDC on Base.
 No account, no API key.
+
+Listed as a Blockchain IQ Listing Partner — requests carry the
+`x-biq-partner: adelajanimota` tag.
 
 | Tool | Resource | Price |
 |---|---|---|
 | `blockchainiqBrief` | `/brief` (BTC, ETH, SOL, XRP moves, 48h events, risk flags) | $0.01 |
 | `blockchainiqEventRisk` | `/event-risk` (`days`, `minImportance`) | $0.05 |
 
-Prices from the free catalog: https://www.blockchainiq.co/api/x402/v1
+Prices from the free catalog: https://www.blockchainiq.co/api/x402/v1?partner=adelajanimota
 
 ## Install
 
