@@ -14,6 +14,16 @@ Listed as a Blockchain IQ Listing Partner — requests carry the
 
 Prices from the free catalog: https://www.blockchainiq.co/api/x402/v1?partner=adelajanimota
 
+## BIQ Signed Oracle
+
+| Endpoint | What it returns | Price |
+|---|---|---|
+| `GET /api/x402/v1/oracle/price/{symbol}` | Signed price for cbBTC or WETH — a BIQ Price on Base, EIP-712 signed so a smart contract can check it against the BIQVerifier on Base | $0.03 |
+| `GET /api/x402/v1/oracle/keys` | Public keys to verify a report (ECDSA signer, verifier address, post-quantum keys) | Free |
+| `GET /api/x402/v1/oracle/log/{YYYY-MM-DD}` | Every report signed that day, with a post-quantum signed root | Free |
+
+Every call carries the `x-biq-partner: adelajanimota` tag. Full catalogue: https://www.blockchainiq.co/api/x402/v1?partner=adelajanimota — also available via the `get_signed_value` tool on Blockchain IQ's MCP server and the npm packages `blockchainiq-x402-agentkit` 1.2.0 (Coinbase AgentKit) and `plugin-blockchainiq` 0.3.0 (ElizaOS).
+
 ## Install
 
 ```sh
